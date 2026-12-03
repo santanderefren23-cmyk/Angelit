@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación a Cena Familiar</title>
+<style>
+  body{
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 15px;
+    /* FONDO VERDE NAVIDEÑO */
+    background: #0f3d2e;
+    color: white;
+    overflow-x: hidden;
+  }
+
+  /* COPOS DE NIEVE */
+  .copo{
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 20px;
+    animation: caer linear infinite;
+    z-index: 999;
+    pointer-events: none;
+  }
+  @keyframes caer{
+    to{ transform: translateY(110vh) rotate(360deg); }
+  }
+
+  .hoja{
+    max-width: 550px;
+    margin: auto;
+    /* CAJA BLANCA */
+    background: white;
+    color: #333;
+    border: 4px solid #c62828;
+    border-radius: 20px;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .titulo{
+    font-family: cursive;
+    font-size: 28px;
+    /* TITULO ROJO */
+    color: #c62828;
+  }
+  .fila{ display: flex; gap: 10px; justify-content: center; }
+  .cuadro{
+    border: 2px solid #0f3d2e;
+    padding: 10px;
+    flex: 1;
+    border-radius: 10px;
+    text-align: left;
+    background: #e8f5e9;
+  }
+  .cuadro b{ color: #c62828; }
+  .foto{ width: 100%; border-radius: 10px; }
+  .fecha{
+    border: 3px solid #c62828;
+    padding: 15px;
+    margin-top: 10px;
+    font-size: 18px;
+    background: #fff3f3;
+    border-radius: 15px;
+  }
+  .fecha b{ color: #0f3d2e; }
+  .publico{
+    border: 2px dashed #0f3d2e;
+    padding: 10px;
+    margin-top: 10px;
+    background: #e8f5e9;
+    border-radius: 10px;
+  }
+  /* BOTONES ROJOS Y VERDES */
+  button{
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+    color: white;
+    font-weight: bold;
+  }
+  .btn-si{ background: #2e7d32; }
+  .btn-no{ background: #c62828; }
+  .btn-regalo{ background: #c62828; }
+  input{
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    border: 2px solid #0f3d2e;
+    font-size: 15px;
+  }
+  #lista{ text-align: left; }
+  #mensaje{ font-weight: bold; color: #2e7d32; }
+  #cuenta{ color: #c62828; }
+</style>
+</head>
+<body>
+
+<!-- AQUÍ APARECEN LOS COPOS -->
+<div id="nieve"></div>
+
+<div class="hoja">
+  <p>❄️🔔❄️🔔❄️</p>
+  <div class="titulo">Invitación a<br>Cena Familiar</div>
+  <p style="color:#2e7d32;"><b>🎄 Donde la familia se reúne y la magia nace 🎄</b></p>
+
+  <div class="fila">
+    <div class="cuadro">
+      <b>📷 Mi imagen</b><br>
+      <img class="foto" src="mi-foto.jpg" alt="Pon tu foto aqui">
+    </div>
+    <div class="cuadro">
+      <b>Propósito</b><br>
+      - Reunirnos como familia<br>
+      - Compartir y mostrar el espíritu navideño
+    </div>
+    <div class="cuadro">
+      <b>Objetivo</b><br>
+      - Celebrar en familia<br>
+      - Crear recuerdos únicos
+    </div>
+  </div>
+
+  <div class="fecha">
+    <b>Fecha &nbsp;&nbsp; Hora &nbsp;&nbsp; Lugar</b><br><br>
+    24 de Diciembre a las 12:00<br>
+    Casa de mis papás
+    <h3 id="cuenta">Faltan...</h3>
+  </div>
+
+  <div class="publico">
+    <b>Público:</b> Familia - Amigos
+  </div>
+
+  <hr>
+
+  <p><b>Confirma tu asistencia:</b></p>
+  <p>Escribe tu nombre:</p>
+  <input id="nombre" placeholder="Escribe tu nombre aqui">
+  <br><br>
+  <button class="btn-si" onclick="confirmar()">✔ Sí voy</button>
+  <button class="btn-no" onclick="noVoy()">✘ No voy a asistir</button>
+
+  <p id="mensaje"></p>
+  <h3>✅ Van a venir:</h3>
+  <ul id="lista"></ul>
+
+  <p style="font-size:40px;">🎄</p>
+  <button class="btn-regalo" onclick="sorpresa()">🎁 Lleva un Regalo Sorpresa</button>
+  <br><br>
+  </div>
+
+<script>
+  // COPOS DE NIEVE
+  let nieve = document.getElementById("nieve");
+  for(let i=0; i<40; i++){
+    let copo = document.createElement("div");
+    copo.className = "copo";
+    copo.innerHTML = "❄";
+    copo.style.left = Math.random()*100 + "vw";
+    copo.style.animationDuration = (Math.random()*3 + 3) + "s";
+    copo.style.fontSize = (Math.random()*15 + 12) + "px";
+    copo.style.opacity = Math.random();
+    nieve.appendChild(copo);
+  }
+
+  // CUENTA REGRESIVA
+  function actualizarCuenta(){
+    let navidad = new Date("2026-12-24T12:00:00");
+    let ahora = new Date();
+    let falta = navidad - ahora;
+    let dias = Math.floor(falta / (1000*60*60*24));
+    document.getElementById("cuenta").innerHTML = "🎄 Faltan " + dias + " días";
+  }
+  actualizarCuenta();
+
+  function confirmar(){
+    let nombre = document.getElementById("nombre").value;
+    if(nombre == ""){ alert("Escribe tu nombre primero"); return; }
+    document.getElementById("mensaje").innerHTML = "🎉 ¡Gracias " + nombre + "! Te esperamos";
+    document.getElementById("lista").innerHTML += "<li>" + nombre + "</li>";
+    document.getElementById("nombre").value = "";
+  }
+  function noVoy(){ document.getElementById("mensaje").innerHTML = "😢 Te vamos a extrañar ¡Feliz Navidad!"; }
+  function sorpresa(){ alert("🎁 ¡No olvides llevar tu Regalo Sorpresa!"); }
+</script>
+
+</body>
+</html>
